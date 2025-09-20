@@ -1,0 +1,8 @@
+<h2>Login</h2>
+<% if (typeof error !== 'undefined') { %><div class="alert alert-danger"><%= error %></div><% } %>
+<form method="post" action="/login" class="mb-3">
+  <input class="form-control mb-2" name="username" placeholder="Username" required>
+  <input class="form-control mb-2" name="password" type="password" placeholder="Password" required>
+  <button class="btn btn-primary">Login</button>
+</form>
+<p><a href="/forgot">Forgot password?</a></p>

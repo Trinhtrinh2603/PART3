@@ -1,0 +1,41 @@
+<div class="row mb-4">
+  <div class="col-12">
+    <h1>Danh mục sản phẩm</h1>
+    <p>Tìm kiếm sản phẩm theo tên hoặc nhà cung cấp.</p>
+  </div>
+</div>
+
+<form method="get" action="/products" class="row g-2 mb-4">
+  <div class="col-md-6">
+    <input name="q" value="<%= q||'' %>" class="form-control" placeholder="Search product by name...">
+  </div>
+  <div class="col-md-4">
+    <select name="supplier" class="form-select">
+      <option value="">-- All suppliers --</option>
+      <% suppliers.forEach(s=>{ %>
+        <option value="<%= s._id %>" <%= supplier==s._id ? 'selected' : '' %>><%= s.name %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="col-md-2">
+    <button class="btn btn-primary w-100">Search</button>
+  </div>
+</form>
+
+<div class="row">
+  <% if (products && products.length) { %>
+    <% products.forEach(p=>{ %>
+      <div class="col-md-4 mb-3">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title"><%= p.name %></h5>
+            <p class="card-text">Price: <strong><%= p.price %></strong><br>Qty: <%= p.quantity %></p>
+            <p class="card-text text-muted">Supplier: <%= p.supplierId ? p.supplierId.name : 'N/A' %></p>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  <% } else { %>
+    <div class="col-12"><p>No products found.</p></div>
+  <% } %>
+</div>

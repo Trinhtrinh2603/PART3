@@ -1,0 +1,9 @@
+<h2>Register</h2>
+<% if (typeof error !== 'undefined') { %><div class="alert alert-danger"><%= error %></div><% } %>
+<form method="post" action="/register">
+  <input class="form-control mb-2" name="username" placeholder="Username" required>
+  <input class="form-control mb-2" name="email" type="email" placeholder="Email" required>
+  <input class="form-control mb-2" name="phone" placeholder="Phone">
+  <input class="form-control mb-2" name="password" type="password" placeholder="Password" required>
+  <button class="btn btn-success">Register</button>
+</form>

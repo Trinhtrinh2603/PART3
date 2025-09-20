@@ -1,0 +1,14 @@
+<h2><%= product && product._id ? 'Edit Product' : 'Add Product' %></h2>
+<form method="post" action="<%= product && product._id ? '/products/edit/' + product._id : '/products/add' %>">
+  <div class="mb-3"><label class="form-label">Name</label><input class="form-control" name="name" value="<%= product.name || '' %>" required></div>
+  <div class="mb-3"><label class="form-label">Price</label><input type="number" class="form-control" name="price" value="<%= product.price || 0 %>"></div>
+  <div class="mb-3"><label class="form-label">Quantity</label><input type="number" class="form-control" name="quantity" value="<%= product.quantity || 0 %>"></div>
+  <div class="mb-3"><label class="form-label">Supplier</label>
+    <select name="supplierId" class="form-select">
+      <% suppliers.forEach(s=>{ %>
+        <option value="<%= s._id %>" <%= product.supplierId && product.supplierId.toString()===s._id.toString() ? 'selected' : '' %>><%= s.name %></option>
+      <% }) %>
+    </select>
+  </div>
+  <button class="btn btn-primary">Save</button>
+</form>
